@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>💳 الدفع</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #0f0;
+      font-family: 'Cairo', monospace;
+      font-size: 22px;
+      overflow-x: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .section {
+      margin: 40px auto;
+      max-width: 800px;
+      padding: 25px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 2px solid #0f0;
+      border-radius: 10px;
+    }
+
+    .section p {
+      font-size: 24px;
+      margin: 10px 0;
+    }
+
+    .copy-box {
+      background: black;
+      padding: 15px;
+      margin: 10px 0;
+      border: 2px dashed #0f0;
+      font-size: 22px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .copy-box:hover {
+      background: #0f0;
+      color: black;
+    }
+
+    .nav {
+      margin-top: 50px;
+    }
+
+    .nav a {
+      display: inline-block;
+      color: #0f0;
+      margin: 10px;
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 22px;
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      background: #0f0;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<script>
+  var c = document.getElementById("matrix");
+  var ctx = c.getContext("2d");
+  c.height = window.innerHeight;
+  c.width = window.innerWidth;
+  var matrix = "01";
+  matrix = matrix.split("");
+  var font_size = 16;
+  var columns = c.width / font_size;
+  var drops = [];
+  for (var x = 0; x < columns; x++) drops[x] = 1;
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#0F0";
+    ctx.font = font_size + "px monospace";
+    for (var i = 0; i < drops.length; i++) {
+      var text = matrix[Math.floor(Math.random() * matrix.length)];
+      ctx.fillText(text, i * font_size, drops[i] * font_size);
+      if (drops[i] * font_size > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(draw, 33);
+</script>
+
+<div class="container">
+  <h1>💳 الدفع</h1>
+
+  <div class="section">
+    <h2>📱 الدفع عبر بريدي موب</h2>
+    <p>رقم RIP:</p>
+    <div class="copy-box" onclick="copyToClipboard('00799999001369337954')">00799999001369337954</div>
+  </div>
+
+  <div class="section">
+    <h2>💰 الدفع عبر Binance</h2>
+    <p>UID الخاص بي:</p>
+    <div class="copy-box" onclick="copyToClipboard('1033453389')">1033453389</div>
+  </div>
+
+  <div class="section">
+    <h2>✅ بعد الدفع:</h2>
+    <p>أرسل لقطة شاشة + رقم المعاملة إلى الدعم على التليغرام</p>
+    <div class="copy-box" onclick="window.open('https://t.me/sonathdz', '_blank')">
+      التوجه إلى الدعم 💬
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="index1.html">الرئيسية</a>
+    <a href="index2.html">الباقات</a>
+    <a href="index3.html">لعبة التفاحة</a>
+    <a href="index4.html">الدفع</a>
+    <a href="index5.html">الدعم</a>
+  </div>
+</div>
+
+<script>
+  function copyToClipboard(text) {
+    navigator.clipboard.writeText(text);
+    alert("✅ تم نسخ: " + text);
+  }
+</script>
+</body>
+</html>

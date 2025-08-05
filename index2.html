@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>🎮 باقات كراش والتفاحة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: black;
+      color: #0f0;
+      font-family: 'Cairo', monospace;
+      font-size: 22px;
+      overflow-x: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+
+    .container {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 40px;
+      margin-bottom: 30px;
+    }
+
+    .packs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .pack {
+      border: 2px solid #0f0;
+      padding: 30px;
+      width: 280px;
+      border-radius: 15px;
+      transition: 0.3s;
+    }
+
+    .pack:hover {
+      background: #0f0;
+      color: black;
+      cursor: pointer;
+    }
+
+    .pack h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .pack p {
+      font-size: 22px;
+    }
+
+    .nav {
+      margin-top: 50px;
+    }
+
+    .nav a {
+      display: inline-block;
+      color: #0f0;
+      margin: 10px;
+      padding: 15px 25px;
+      text-decoration: none;
+      font-size: 22px;
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      transition: 0.3s;
+    }
+
+    .nav a:hover {
+      background: #0f0;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<script>
+  var c = document.getElementById("matrix");
+  var ctx = c.getContext("2d");
+  c.height = window.innerHeight;
+  c.width = window.innerWidth;
+  var matrix = "01";
+  matrix = matrix.split("");
+  var font_size = 16;
+  var columns = c.width / font_size;
+  var drops = [];
+  for (var x = 0; x < columns; x++) drops[x] = 1;
+  function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, c.width, c.height);
+    ctx.fillStyle = "#0F0";
+    ctx.font = font_size + "px monospace";
+    for (var i = 0; i < drops.length; i++) {
+      var text = matrix[Math.floor(Math.random() * matrix.length)];
+      ctx.fillText(text, i * font_size, drops[i] * font_size);
+      if (drops[i] * font_size > c.height && Math.random() > 0.975) drops[i] = 0;
+      drops[i]++;
+    }
+  }
+  setInterval(draw, 33);
+</script>
+
+<div class="container">
+  <h1>🎮 باقات لعبة كراش و لعبة التفاحة</h1>
+
+  <div class="packs">
+    <div class="pack">
+      <h2>🟢 باقة كراش - 1 يوم</h2>
+      <p>السعر: 3000دج</p>
+      <p>توقعات دقيقة لمدة 24 ساعة</p>
+    </div>
+
+    <div class="pack">
+      <h2>🔵 باقة كراش - 7 أيام</h2>
+      <p>السعر:12000 دج</p>
+      <p>توقعات + دعم سريع</p>
+    </div>
+
+    <div class="pack">
+      <h2>🟢 باقة التفاحة - 1 يوم</h2>
+      <p>السعر2500 دج</p>
+      <p>نسبة فوز عالية وتحديث مباشر</p>
+    </div>
+
+    <div class="pack">
+      <h2>🔵 باقة التفاحة - VIP</h2>
+      <p>السعر: 8000دج</p>
+      <p>تنبؤات ذكية + دعم خاص</p>
+    </div>
+  </div>
+
+  <div class="nav">
+    <a href="index1.html">الرئيسية</a>
+    <a href="index2.html">الباقات</a>
+    <a href="index3.html">لعبة التفاحة</a>
+    <a href="index4.html">الدفع</a>
+    <a href="index5.html">الدعم</a>
+  </div>
+</div>
+</body>
+</html>
